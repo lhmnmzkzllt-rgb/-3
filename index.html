@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07130c">
+  <meta name="description" content="הגל הירוק – הבית של אוהדי מכבי חיפה">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>הגל הירוק 💚</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="לוגו הגל הירוק" class="brand-logo">
+        <div><strong>הגל הירוק 💚</strong><small>הבית של אוהדי מכבי חיפה</small></div>
+      </div>
+      <button class="icon-btn" id="notificationsBtn" aria-label="התראות">🔔</button>
+    </header>
+
+    <main>
+      <section id="homeView" class="view active">
+        <div class="hero">
+          <div class="hero-glow"></div>
+          <p class="eyebrow">הקול של היציע</p>
+          <h1>כל הירוק.<br><span>במקום אחד.</span></h1>
+          <p>חדשות, מבזקים ועדכונים לאוהדי מכבי חיפה.</p>
+          <div class="hero-tags"><span>⚡ מבזקים</span><span>⚽ חדשות</span><span>💚 קהילה</span></div>
+        </div>
+        <section class="section">
+          <div class="section-heading"><h2>🚨 מבזקים</h2><button class="text-btn" data-go="news" data-filter="מבזקים">לכל המבזקים ←</button></div>
+          <div id="breakingList" class="cards"></div>
+        </section>
+        <section class="section">
+          <div class="section-heading"><h2>📰 העדכונים האחרונים</h2><button class="text-btn" data-go="news">לכל העדכונים ←</button></div>
+          <div id="latestList" class="cards"></div>
+        </section>
+      </section>
+
+      <section id="newsView" class="view">
+        <div class="page-heading"><p class="eyebrow">מה חדש בירוק?</p><h1>עדכונים</h1></div>
+        <div id="filters" class="filters"></div>
+        <div id="newsList" class="cards"></div>
+      </section>
+
+      <section id="alertsView" class="view">
+        <div class="page-heading"><p class="eyebrow">תמיד בעניינים</p><h1>התראות</h1></div>
+        <div class="empty-state"><div class="empty-icon">🔔</div><h2>לא מפספסים שום דבר</h2><p>כאן יופיעו התראות על מבזקים, פרסומים חדשים והודעות חשובות.</p><button class="primary-btn" id="enableAlertsBtn">הפעלת התראות</button><small id="pushStatus">נדרשת הגדרת Push בפרויקט לפני שליחת התראות אמיתיות.</small></div>
+      </section>
+
+      <section id="giveawaysView" class="view">
+        <div class="page-heading"><p class="eyebrow">הזדמנות לזכות בירוק</p><h1>🎁 הגרלות</h1></div>
+        <div id="giveawaysList" class="cards"></div>
+      </section>
+
+      <section id="aboutView" class="view">
+        <div class="page-heading"><p class="eyebrow">ירוק בלב</p><h1>אודות</h1></div>
+        <div class="about-card"><img src="assets/logo.png" alt="הגל הירוק"><h2>הגל הירוק 💚</h2><p>ערוץ עדכונים עצמאי לאוהדי מכבי חיפה. כל החדשות, המבזקים והעדכונים של הקבוצה שאתם אוהבים – במקום אחד.</p><strong>ירוק בלב. מכבי בנשמה.</strong></div>
+      </section>
+
+      <section id="articleView" class="view">
+        <button class="back-btn" id="backFromArticle">→ חזרה לעדכונים</button>
+        <article id="articleContent" class="article"></article>
+      </section>
+
+      <section id="adminView" class="view">
+        <div class="page-heading"><p class="eyebrow">גישה מורשית בלבד</p><h1>אזור מנהל</h1></div>
+        <div id="adminLogin" class="panel">
+          <h2>🔐 התחברות מנהל</h2>
+          <label>אימייל מנהל<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+          <label>סיסמה<input id="adminPassword" type="password" autocomplete="current-password" placeholder="הסיסמה שלך"></label>
+          <button class="primary-btn full" id="loginBtn">כניסה מאובטחת</button>
+          <p class="hint">חשבון המנהל נוצר מראש ב-Supabase Authentication. אין סיסמת ברירת מחדל באפליקציה.</p>
+        </div>
+        <div id="adminPanel" class="panel hidden">
+          <div class="section-heading"><h2>פרסום עדכון</h2><button class="text-btn" id="logoutBtn">יציאה</button></div>
+          <form id="postForm">
+            <input type="hidden" id="editId">
+            <label>כותרת<input id="postTitle" required maxlength="140" placeholder="כותרת העדכון"></label>
+            <label>תוכן<textarea id="postBody" required rows="5" placeholder="מה קורה בירוק?"></textarea></label>
+            <label>קטגוריה<select id="postCategory"><option>מבזקים</option><option>חדשות ועדכונים</option><option>העברות ושמועות</option><option>משחקים ותוצאות</option><option>הודעות חשובות</option></select></label>
+            <label>תמונה (אופציונלי)<input id="postImage" type="file" accept="image/*"></label>
+            <label>סרטון מהגלריה (אופציונלי)<input id="postVideo" type="file" accept="video/*"></label>
+            <small class="hint">אפשר לבחור סרטון מהמחשב או מהגלריה בטלפון. הסרטון יועלה לענן כדי שכולם יוכלו לצפות בו.</small>
+            <label class="check-row"><input id="postPinned" type="checkbox"> הצג כמבזק בולט</label>
+            <button class="primary-btn full" type="submit" id="savePostBtn">פרסום עדכון</button>
+            <button class="secondary-btn full hidden" type="button" id="cancelEditBtn">ביטול עריכה</button>
+          </form>
+          <hr>
+          <h3>🎁 יצירת הגרלה</h3>
+          <form id="giveawayForm">
+            <label>שם ההגרלה<input id="giveawayTitle" required maxlength="120" placeholder="למשל: זוכים בחולצת מכבי"></label>
+            <label>מה הפרס?<textarea id="giveawayPrize" required rows="3" placeholder="תיאור הפרס"></textarea></label>
+            <label>תאריך סיום ההרשמה<input id="giveawayEnd" type="datetime-local" required></label>
+            <label>תמונה של הפרס (אופציונלי)<input id="giveawayImage" type="file" accept="image/*"></label>
+            <button class="primary-btn full" type="submit">פרסום הגרלה</button>
+          </form>
+          <h3>ניהול הגרלות והרשמות</h3><div id="manageGiveaways" class="cards"></div>
+          <hr><h3>ניהול פרסומים</h3><div id="manageList" class="cards"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ניווט ראשי">
+      <button class="nav-item active" data-view="home"><span>⌂</span>ראשי</button>
+      <button class="nav-item" data-view="news"><span>▤</span>עדכונים</button>
+      <button class="nav-item" data-view="giveaways"><span>🎁</span>הגרלות</button>
+      <button class="nav-item" data-view="alerts"><span>♧</span>התראות</button>
+      <button class="nav-item" data-view="about"><span>ⓘ</span>אודות</button>
+      <button class="nav-item admin-nav" data-view="admin"><span>⚙</span>מנהל</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
